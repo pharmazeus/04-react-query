@@ -1,0 +1,10 @@
+.app {
+  padding: 0 16px;
+}
+
+.title {
+  max-width: 1440px;
+  margin: 16px auto 12px;
+  font-size: 24px;
+  font-weight: 700;
+}
