@@ -1,15 +1,15 @@
-import styles from './ErrorMessage.module.css'
+import styles from "./ErrorMessage.module.css";
 
-export type ErrorMessageProps = {
-  message: string
+interface ErrorMessageProps {
+  message: string;
 }
 
 export default function ErrorMessage({ message }: ErrorMessageProps) {
-  if (!message.trim()) return null
+  if (!message.trim()) return null;
 
   return (
     <p className={styles.text} role="alert">
       {message}
     </p>
-  )
+  );
 }
