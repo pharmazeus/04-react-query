@@ -10,7 +10,7 @@ import type { ComponentType } from "react";
 import { Toaster } from "react-hot-toast";
 import toast from "react-hot-toast";
 import { fetchMovies } from "../../services/movieService";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import ReactPaginateModule from "react-paginate";
 import type { ReactPaginateProps } from "react-paginate";
 
@@ -31,6 +31,7 @@ function App() {
     queryKey: ["movies", query, page],
     queryFn: () => fetchMovies(query, page),
     enabled: query !== "",
+    placeholderData: keepPreviousData,
   });
 
   const handleSearch = (nextQuery: string) => {

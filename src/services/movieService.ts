@@ -1,7 +1,14 @@
 import axios from "axios";
-import type { TmdbSearchResponse } from "../types/movie";
+import type { Movie } from "../types/movie";
 
 const TMDB_BASE = "https://api.themoviedb.org/3";
+
+export interface TmdbSearchResponse {
+  results: Movie[];
+  page: number;
+  total_results: number;
+  total_pages: number;
+}
 
 export async function fetchMovies(
   query: string,
